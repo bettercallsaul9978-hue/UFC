@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Октагон — рейтинги UFC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="logo" data-go="home">ОКТАГОН<small>рейтинги UFC</small></button>
+  <nav class="nav" id="nav">
+    <button data-go="home" class="on">Главная</button>
+    <button data-go="rankings">Рейтинги</button>
+    <button data-go="p4p">P4P</button>
+    <button data-go="champions">Чемпионы</button>
+    <button data-go="compare">Сравнение</button>
+    <button data-go="weights">Веса</button>
+    <button data-go="rules">Правила</button>
+    <button data-go="history">История</button>
+    <button data-go="quiz">Викторина</button>
+    <button data-go="favs">Избранное</button>
+  </nav>
+  <div class="gsearch">
+    <input id="gs" type="search" placeholder="Найти бойца" autocomplete="off">
+    <div id="gsr" class="gsr"></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ГЛАВНАЯ -->
+<section class="pg on" id="home">
+  <div class="hero2">
+    <div class="hero2-bg" id="heroBg"></div>
+    <div class="hero2-word" aria-hidden="true">OCTAGON</div>
+    <div class="hero2-t">
+      <h1>Только сильнейшие<br>выходят в клетку.</h1>
+      <p>Рейтинги UFC по всем дивизионам: чемпионы, топ-15, фото бойцов, актуальные рекорды и сравнение «лицом к лицу».</p>
+      <div class="btns">
+        <button class="btn red" data-go="rankings">Открыть рейтинги</button>
+        <button class="btn" data-go="compare">Сравнить бойцов</button>
+      </div>
+      <p class="note" id="dateNote"></p>
+    </div>
+    <button class="hero2-who" id="heroWho" data-open=""></button>
+  </div>
+  <div class="ticker"><div class="tk" id="ticker"></div></div>
+
+  <div class="sec">
+    <div class="sh"><h2>Чемпионы сейчас</h2><button class="lnk" data-go="champions">Все пояса</button></div>
+    <div class="strip" id="homeChamps"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Лучшие в мире: P4P</h2><button class="lnk" data-go="p4p">Полный список</button></div>
+    <div class="grid" id="homeP4P"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Дивизионы</h2></div>
+    <div class="tiles" id="homeDivs"></div>
+  </div>
+</section>
+
+<!-- РЕЙТИНГИ -->
+<section class="pg" id="rankings">
+  <div class="ph-head"><h1>Рейтинги по дивизионам</h1><p>Чемпион и топ-15 каждой весовой категории. Нажмите на карточку, чтобы увидеть профиль.</p></div>
+  <div class="pills" id="divPills"></div>
+  <div class="bar">
+    <h2 id="divTitle"></h2>
+    <input id="fSearch" type="search" placeholder="Найти в дивизионе">
+  </div>
+  <div class="grid" id="divGrid"></div>
+  <p class="note pad" id="divNote"></p>
+</section>
+
+<!-- P4P -->
+<section class="pg" id="p4p">
+  <div class="ph-head"><h1>Pound for pound</h1><p>Лучшие бойцы вне зависимости от веса. Чемпионы участвуют в голосовании P4P, в рейтингах дивизионов их нет.</p></div>
+  <div class="pills" id="p4pPills">
+    <button class="on" data-g="m">Мужчины</button>
+    <button data-g="w">Женщины</button>
+  </div>
+  <div class="grid" id="p4pGrid"></div>
+</section>
+
+<!-- ЧЕМПИОНЫ -->
+<section class="pg" id="champions">
+  <div class="ph-head"><h1>Владельцы поясов</h1><p>Чемпионы мужских и женских дивизионов UFC.</p></div>
+  <div class="grid" id="champGrid"></div>
+</section>
+
+<!-- СРАВНЕНИЕ -->
+<section class="pg" id="compare">
+  <div class="ph-head"><h1>Сравнение бойцов</h1><p>Выберите двух бойцов из рейтингов UFC, чтобы сопоставить рекорды, способы побед и физические данные.</p></div>
+  <div class="cmp-form">
+    <input id="cA" list="allNames" placeholder="Первый боец">
+    <span>против</span>
+    <input id="cB" list="allNames" placeholder="Второй боец">
+    <button class="btn red" id="cGo">Сравнить</button>
+    <datalist id="allNames"></datalist>
+  </div>
+  <div id="cmpOut" class="cmp-out"></div>
+</section>
+
+<!-- ВЕСА -->
+<section class="pg" id="weights">
+  <div class="ph-head"><h1>Весовые категории</h1><p>Верхний лимит веса, при котором боец допускается к бою.</p></div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Дивизион</th><th>Англ. название</th><th>Лимит, фунты</th><th>Лимит, кг</th><th>Кто дерётся</th></tr></thead>
+      <tbody>
+        <tr><td>Минимальный вес</td><td>Strawweight</td><td>115</td><td>52,2</td><td>Женщины</td></tr>
+        <tr><td>Наилегчайший вес</td><td>Flyweight</td><td>125</td><td>56,7</td><td>Мужчины и женщины</td></tr>
+        <tr><td>Легчайший вес</td><td>Bantamweight</td><td>135</td><td>61,2</td><td>Мужчины и женщины</td></tr>
+        <tr><td>Полулёгкий вес</td><td>Featherweight</td><td>145</td><td>65,8</td><td>Мужчины</td></tr>
+        <tr><td>Лёгкий вес</td><td>Lightweight</td><td>155</td><td>70,3</td><td>Мужчины</td></tr>
+        <tr><td>Полусредний вес</td><td>Welterweight</td><td>170</td><td>77,1</td><td>Мужчины</td></tr>
+        <tr><td>Средний вес</td><td>Middleweight</td><td>185</td><td>83,9</td><td>Мужчины</td></tr>
+        <tr><td>Полутяжёлый вес</td><td>Light Heavyweight</td><td>205</td><td>93,0</td><td>Мужчины</td></tr>
+        <tr><td>Тяжёлый вес</td><td>Heavyweight</td><td>265</td><td>120,2</td><td>Мужчины</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note pad">В титульных боях вес на взвешивании допускается ровно на лимите дивизиона, в нетитульных бой разрешён с превышением до одного фунта.</p>
+</section>
+
+<!-- ПРАВИЛА -->
+<section class="pg" id="rules">
+  <div class="ph-head"><h1>Правила и формат боя</h1><p>Коротко о том, как устроен бой в UFC.</p></div>
+  <div class="cols">
+    <article class="box"><h3>Раунды</h3><p>Раунд длится 5 минут, между раундами минутный перерыв. Обычный бой состоит из трёх раундов, титульные бои и главные бои вечера — из пяти.</p></article>
+    <article class="box"><h3>Как закончить бой</h3><p>Нокаут, технический нокаут, болевой или удушающий приём (сабмишен), решение судей, дисквалификация. Бой может закончиться ничьей или быть признан несостоявшимся (No Contest).</p></article>
+    <article class="box"><h3>Оценка раундов</h3><p>Каждый раунд три судьи оценивают по системе «10 очков обязательно»: победитель раунда получает 10, проигравший 9 или меньше. Решение бывает единогласным, раздельным или большинством.</p></article>
+    <article class="box"><h3>Запрещено</h3><p>Удары в пах, тычки в глаза, укусы, удары в затылок и позвоночник, захват сетки и шорт соперника, удары по лежачему в запрещённые зоны.</p></article>
+    <article class="box"><h3>Октагон</h3><p>Бои проходят в восьмиугольной клетке, окружённой сеткой. Отсюда название «октагон».</p></article>
+    <article class="box"><h3>Рейтинги</h3><p>Официальные рейтинги составляет панель журналистов. Чемпион стоит на вершине своего дивизиона и в голосовании по весовой категории не участвует.</p></article>
+  </div>
+  <div class="sec"><div class="sh"><h2>Глоссарий</h2></div>
+    <dl class="gl">
+      <dt>KO / TKO</dt><dd>Нокаут и технический нокаут: боец не может защищаться, и судья останавливает бой.</dd>
+      <dt>Submission</dt><dd>Сабмишен: болевой или удушающий, после которого соперник сдаётся.</dd>
+      <dt>Ground and pound</dt><dd>Удары сверху по сопернику, лежащему на спине.</dd>
+      <dt>Takedown</dt><dd>Тейкдаун: проброс соперника на пол.</dd>
+      <dt>Clinch</dt><dd>Клинч: бойцы сцеплены в стойке, борьба у сетки или в центре.</dd>
+      <dt>Rear-naked choke</dt><dd>Удушение сзади: один из самых частых завершающих приёмов.</dd>
+      <dt>P4P</dt><dd>Pound for pound: условный рейтинг лучших бойцов без учёта весовых категорий.</dd>
+      <dt>Walkout</dt><dd>Выход бойца к октагону под музыку.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ИСТОРИЯ -->
+<section class="pg" id="history">
+  <div class="ph-head"><h1>История UFC</h1><p>Главные вехи организации.</p></div>
+  <ol class="tl">
+    <li><b>1993</b><p>12 ноября в Денвере проходит первый турнир UFC. Победителем становится Ройс Грейси.</p></li>
+    <li><b>1997</b><p>Вводятся весовые категории: бои «без правил» уступают место организованному спорту.</p></li>
+    <li><b>2001</b><p>Организацию выкупает компания Zuffa во главе с братьями Фертитта и Дэной Уайтом.</p></li>
+    <li><b>2005</b><p>Шоу The Ultimate Fighter заканчивается финалом Гриффин против Боннара, который привлекает массовую аудиторию.</p></li>
+    <li><b>2013</b><p>Ронда Раузи проводит первый женский бой в истории UFC, дебютируют женские дивизионы.</p></li>
+    <li><b>2016</b><p>UFC продают консорциуму во главе с WME-IMG за сумму свыше четырёх миллиардов долларов.</p></li>
+    <li><b>2023</b><p>UFC и WWE объединяются в компанию TKO Group Holdings.</p></li>
+  </ol>
+</section>
+
+<!-- ВИКТОРИНА -->
+<section class="pg" id="quiz">
+  <div class="ph-head"><h1>Викторина</h1><p>Проверьте, насколько хорошо вы знаете UFC.</p></div>
+  <div class="quiz" id="quizBox"></div>
+</section>
+
+<!-- ИЗБРАННОЕ -->
+<section class="pg" id="favs">
+  <div class="ph-head"><h1>Избранные бойцы</h1><p>Добавляйте бойцов сердечком в профиле. Список хранится в вашем браузере.</p></div>
+  <div class="grid" id="favGrid"></div>
+</section>
+
+</main>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="mbox" role="dialog" aria-modal="true">
+    <button class="mx" id="mx" aria-label="Закрыть">×</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <strong>ОКТАГОН</strong>
+  <p>Неофициальный фанатский проект, не связан с UFC. Позиции в рейтингах взяты с ufc.com/rankings, рекорды, фото и биографии загружаются из Википедии.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
